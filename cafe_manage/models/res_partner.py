@@ -4,22 +4,17 @@ VIP_THRESHOLD = 100
 
 
 class ResPartner(models.Model):
-
     _inherit = 'res.partner'
 
-    loyalty_points = fields.Integer(
-        default=0, groups='cafe_manage.group_cafe_admin'
-    )
+    loyalty_points = fields.Integer(default=0, groups='cafe_manage.group_cafe_admin')
     is_vip = fields.Boolean(
-        string="VIP Customer", compute='_compute_is_vip', store=True,
+        string='VIP Customer',
+        compute='_compute_is_vip',
+        store=True,
         groups='cafe_manage.group_cafe_admin',
     )
-    cafe_order_ids = fields.One2many(
-        'rest.order', 'partner_id', string="Cafe Orders"
-    )
-    cafe_order_count = fields.Integer(
-        string="Cafe Orders Count", compute='_compute_cafe_order_count'
-    )
+    cafe_order_ids = fields.One2many('rest.order', 'partner_id', string='Cafe Orders')
+    cafe_order_count = fields.Integer(string='Cafe Orders Count', compute='_compute_cafe_order_count')
 
     @api.depends('loyalty_points')
     def _compute_is_vip(self):
@@ -50,7 +45,7 @@ class ResPartner(models.Model):
         self.ensure_one()
         return {
             'type': 'ir.actions.act_window',
-            'name': "Cafe Orders",
+            'name': 'Cafe Orders',
             'res_model': 'rest.order',
             'view_mode': 'kanban,list,form',
             'domain': [('partner_id', '=', self.id)],

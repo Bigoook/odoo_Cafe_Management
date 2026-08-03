@@ -2,7 +2,6 @@ from odoo import fields, models
 
 
 class RestIngredient(models.Model):
-
     _name = 'rest.ingredient'
     _description = 'Cafe Ingredient'
     _order = 'name'
@@ -16,7 +15,7 @@ class RestIngredient(models.Model):
             ('l', 'Liters'),
             ('unit', 'Units'),
         ],
-        string="Unit of Measure",
+        string='Unit of Measure',
         required=True,
         default='g',
     )
@@ -24,5 +23,5 @@ class RestIngredient(models.Model):
 
     _name_uniq = models.Constraint(
         'unique(name)',
-        "An ingredient with this name already exists.",
+        'An ingredient with this name already exists.',
     )
