@@ -7,9 +7,12 @@ class ResPartner(models.Model):
 
     _inherit = 'res.partner'
 
-    loyalty_points = fields.Integer(default=0)
+    loyalty_points = fields.Integer(
+        default=0, groups='cafe_manage.group_cafe_admin'
+    )
     is_vip = fields.Boolean(
-        string="VIP Customer", compute='_compute_is_vip', store=True
+        string="VIP Customer", compute='_compute_is_vip', store=True,
+        groups='cafe_manage.group_cafe_admin',
     )
     cafe_order_ids = fields.One2many(
         'rest.order', 'partner_id', string="Cafe Orders"
@@ -31,12 +34,17 @@ class ResPartner(models.Model):
     def add_loyalty_points(self, amount):
         """Accrue loyalty points: 1 point for every 10 UAH of the paid amount.
 
+        The field is restricted to the Cafe / Administrator group, so the
+        write is done with sudo(): the flow is triggered by a trusted order
+        state transition while the waiter must not be able to edit points
+        manually.
+
         :param amount: the paid order amount (float)
         """
         for partner in self:
             points = int(amount // 10)
             if points:
-                partner.loyalty_points += points
+                partner.sudo().loyalty_points += points
 
     def action_view_cafe_orders(self):
         self.ensure_one()

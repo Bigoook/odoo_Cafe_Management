@@ -1,0 +1,885 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* cafe_manage
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-03 14:31+0000\n"
+"PO-Revision-Date: 2026-08-03 14:31+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: cafe_manage
+#: model:res.groups,comment:cafe_manage.group_cafe_cook
+msgid ""
+"\n"
+"            Cook: manages the menu (dishes, ingredients, recipes),\n"
+"            views orders on the kitchen board but cannot create or modify them.\n"
+"        "
+msgstr ""
+"\n"
+"            Кухар: керує меню (стравами, інгредієнтами, рецептами),\n"
+"            переглядає ордери на кухонній дошці, але не може їх створювати чи змінювати.\n"
+"        "
+
+#. module: cafe_manage
+#: model:res.groups,comment:cafe_manage.group_cafe_admin
+msgid ""
+"\n"
+"            Manager: full access to all cafe models.\n"
+"        "
+msgstr ""
+"\n"
+"            Менеджер: повний доступ до всіх моделей кафе.\n"
+"        "
+
+#. module: cafe_manage
+#: model:res.groups,comment:cafe_manage.group_cafe_user
+msgid ""
+"\n"
+"            Waiter: can create/view orders and menu, cannot delete\n"
+"            reference data (dishes, ingredients, tables).\n"
+"        "
+msgstr ""
+"\n"
+"            Офіціант: може створювати/переглядати ордери та меню, не може видаляти\n"
+"            довідкові дані (страви, інгредієнти, столики).\n"
+"        "
+
+#. module: cafe_manage
+#: model:ir.actions.report,print_report_name:cafe_manage.action_report_rest_order
+#: model:ir.actions.report,print_report_name:cafe_manage.action_report_rest_order_preview
+msgid "'Receipt - %s' % (object.name)"
+msgstr "'Чек - %s' % (object.name)"
+
+#. module: cafe_manage
+#: model_terms:ir.ui.view,arch_db:cafe_manage.report_rest_order_document
+msgid "<span>Subtotal</span>"
+msgstr "<span>Підсумок</span>"
+
+#. module: cafe_manage
+#: model_terms:ir.ui.view,arch_db:cafe_manage.report_rest_order_document
+msgid "<strong>Customer:</strong>"
+msgstr "<strong>Клієнт:</strong>"
+
+#. module: cafe_manage
+#: model_terms:ir.ui.view,arch_db:cafe_manage.report_rest_order_document
+msgid "<strong>Date:</strong>"
+msgstr "<strong>Дата:</strong>"
+
+#. module: cafe_manage
+#: model_terms:ir.ui.view,arch_db:cafe_manage.report_rest_order_document
+msgid "<strong>Table:</strong>"
+msgstr "<strong>Столик:</strong>"
+
+#. module: cafe_manage
+#: model_terms:ir.ui.view,arch_db:cafe_manage.report_rest_order_document
+msgid "<strong>Total</strong>"
+msgstr "<strong>Разом</strong>"
+
+#. module: cafe_manage
+#: model_terms:ir.ui.view,arch_db:cafe_manage.report_rest_order_document
+msgid "<strong>Waiter:</strong>"
+msgstr "<strong>Офіціант:</strong>"
+
+#. module: cafe_manage
+#: model:ir.model.constraint,message:cafe_manage.constraint_rest_table_number_uniq
+msgid "A table with this number already exists."
+msgstr "Столик з таким номером вже існує."
+
+#. module: cafe_manage
+#: model:ir.ui.menu,name:cafe_manage.menu_cafe_config_groups
+msgid "Access Groups"
+msgstr "Групи доступу"
+
+#. module: cafe_manage
+#: model:ir.module.category,description:cafe_manage.module_category_cafe
+msgid "Access rights for the Cafe Management module"
+msgstr "Права доступу для модуля Cafe Management"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_dish__active
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_ingredient__active
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_table__active
+msgid "Active"
+msgstr "Активний"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_hr_employee__active_order_count
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_employee_form_cafe_inherit
+msgid "Active Orders"
+msgstr "Активні ордери"
+
+#. module: cafe_manage
+#: model:res.groups,name:cafe_manage.group_cafe_admin
+msgid "Administrator"
+msgstr "Адміністратор"
+
+#. module: cafe_manage
+#: model:ir.model.constraint,message:cafe_manage.constraint_rest_ingredient_name_uniq
+msgid "An ingredient with this name already exists."
+msgstr "Інгредієнт з такою назвою вже існує."
+
+#. module: cafe_manage
+#: model:ir.ui.menu,name:cafe_manage.menu_cafe_analytics
+msgid "Analytics"
+msgstr "Аналітика"
+
+#. module: cafe_manage
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_dish_form
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_ingredient_form
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_table_form
+msgid "Archived"
+msgstr "Архівований"
+
+#. module: cafe_manage
+#: model:ir.module.category,name:cafe_manage.module_category_cafe
+#: model:ir.ui.menu,name:cafe_manage.menu_cafe_root
+#: model:res.groups.privilege,name:cafe_manage.privilege_cafe
+msgid "Cafe"
+msgstr "Кафе"
+
+#. module: cafe_manage
+#: model:ir.model,name:cafe_manage.model_rest_dish
+msgid "Cafe Dish"
+msgstr "Страва кафе"
+
+#. module: cafe_manage
+#: model:ir.model,name:cafe_manage.model_rest_ingredient
+msgid "Cafe Ingredient"
+msgstr "Інгредієнт кафе"
+
+#. module: cafe_manage
+#: model:ir.model,name:cafe_manage.model_rest_order
+msgid "Cafe Order"
+msgstr "Ордер кафе"
+
+#. module: cafe_manage
+#: model:ir.model,name:cafe_manage.model_rest_order_line
+msgid "Cafe Order Line"
+msgstr "Позиція ордера кафе"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_hr_employee__cafe_order_ids
+#: model:ir.model.fields,field_description:cafe_manage.field_res_partner__cafe_order_ids
+#: model:ir.model.fields,field_description:cafe_manage.field_res_users__cafe_order_ids
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_partner_form_cafe_inherit
+msgid "Cafe Orders"
+msgstr "Ордери кафе"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_res_partner__cafe_order_count
+#: model:ir.model.fields,field_description:cafe_manage.field_res_users__cafe_order_count
+msgid "Cafe Orders Count"
+msgstr "Кількість ордерів кафе"
+
+#. module: cafe_manage
+#: model:ir.model,name:cafe_manage.model_rest_recipe_line
+msgid "Cafe Recipe Line"
+msgstr "Рядок рецепта кафе"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_hr_employee__role
+msgid "Cafe Role"
+msgstr "Роль кафе"
+
+#. module: cafe_manage
+#: model:ir.model,name:cafe_manage.model_rest_table
+msgid "Cafe Table"
+msgstr "Столик кафе"
+
+#. module: cafe_manage
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_order_form
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_order_split_wizard_form
+msgid "Cancel"
+msgstr "Скасувати"
+
+#. module: cafe_manage
+#: model:ir.model.fields.selection,name:cafe_manage.selection__rest_order__state__cancelled
+msgid "Cancelled"
+msgstr "Скасовано"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_dish__category
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_dish_search
+msgid "Category"
+msgstr "Категорія"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order_line__check_number
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order_split_wizard_line__check_number
+msgid "Check #"
+msgstr "Чек №"
+
+#. module: cafe_manage
+#: model:ir.ui.menu,name:cafe_manage.menu_cafe_config
+msgid "Configuration"
+msgstr "Налаштування"
+
+#. module: cafe_manage
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_order_form
+msgid "Confirm"
+msgstr "Підтвердити"
+
+#. module: cafe_manage
+#: model:ir.model.fields.selection,name:cafe_manage.selection__rest_order__state__confirmed
+msgid "Confirmed"
+msgstr "Підтверджено"
+
+#. module: cafe_manage
+#: model:ir.model,name:cafe_manage.model_res_partner
+msgid "Contact"
+msgstr "Контакт"
+
+#. module: cafe_manage
+#: model:ir.model.fields.selection,name:cafe_manage.selection__hr_employee__role__cook
+#: model:res.groups,name:cafe_manage.group_cafe_cook
+msgid "Cook"
+msgstr "Кухар"
+
+#. module: cafe_manage
+#: model:ir.model.fields.selection,name:cafe_manage.selection__rest_order__state__cooking
+msgid "Cooking"
+msgstr "Готується"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_dish__create_uid
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_ingredient__create_uid
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order__create_uid
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order_line__create_uid
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order_split_wizard__create_uid
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order_split_wizard_line__create_uid
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_recipe_line__create_uid
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_table__create_uid
+msgid "Created by"
+msgstr "Створено"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_dish__create_date
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_ingredient__create_date
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order__create_date
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order_line__create_date
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order_split_wizard__create_date
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order_split_wizard_line__create_date
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_recipe_line__create_date
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_table__create_date
+msgid "Created on"
+msgstr "Дата створення"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order__partner_id
+msgid "Customer"
+msgstr "Клієнт"
+
+#. module: cafe_manage
+#: model:ir.model.fields.selection,name:cafe_manage.selection__rest_dish__category__dessert
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_dish_search
+msgid "Dessert"
+msgstr "Десерт"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order_line__dish_id
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order_split_wizard_line__dish_id
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_recipe_line__dish_id
+#: model_terms:ir.ui.view,arch_db:cafe_manage.report_rest_order_document
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_dish_form
+msgid "Dish"
+msgstr "Страва"
+
+#. module: cafe_manage
+#: model:ir.actions.act_window,name:cafe_manage.action_rest_dish
+#: model:ir.ui.menu,name:cafe_manage.menu_cafe_dish
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_dish_list
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_dish_search
+msgid "Dishes"
+msgstr "Страви"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:cafe_manage.field_res_partner__display_name
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_dish__display_name
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_ingredient__display_name
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order__display_name
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order_line__display_name
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order_split_wizard__display_name
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order_split_wizard_line__display_name
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_recipe_line__display_name
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_table__display_name
+msgid "Display Name"
+msgstr "Назва для відображення"
+
+#. module: cafe_manage
+#: model:ir.model.fields.selection,name:cafe_manage.selection__rest_order__state__draft
+msgid "Draft"
+msgstr "Чернетка"
+
+#. module: cafe_manage
+#: model:ir.model.fields.selection,name:cafe_manage.selection__rest_dish__category__drink
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_dish_search
+msgid "Drink"
+msgstr "Напій"
+
+#. module: cafe_manage
+#: model:ir.model,name:cafe_manage.model_hr_employee
+msgid "Employee"
+msgstr "Співробітник"
+
+#. module: cafe_manage
+#: model:ir.model.fields.selection,name:cafe_manage.selection__rest_order_split_wizard__mode__equal
+msgid "Equally Between Guests"
+msgstr "Порівну між гостями"
+
+#. module: cafe_manage
+#: model:ir.model.fields.selection,name:cafe_manage.selection__rest_ingredient__uom__g
+msgid "Grams"
+msgstr "Грами"
+
+#. module: cafe_manage
+#: model:ir.ui.menu,name:cafe_manage.menu_cafe_hall
+msgid "Hall"
+msgstr "Зал"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_hr_employee__id
+#: model:ir.model.fields,field_description:cafe_manage.field_res_partner__id
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_dish__id
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_ingredient__id
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order__id
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order_line__id
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order_split_wizard__id
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order_split_wizard_line__id
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_recipe_line__id
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_table__id
+msgid "ID"
+msgstr "ID"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_recipe_line__ingredient_id
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_ingredient_form
+msgid "Ingredient"
+msgstr "Інгредієнт"
+
+#. module: cafe_manage
+#: model:ir.actions.act_window,name:cafe_manage.action_rest_ingredient
+#: model:ir.ui.menu,name:cafe_manage.menu_cafe_ingredient
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_ingredient_list
+msgid "Ingredients"
+msgstr "Інгредієнти"
+
+#. module: cafe_manage
+#: model:ir.model.fields.selection,name:cafe_manage.selection__rest_ingredient__uom__kg
+msgid "Kilograms"
+msgstr "Кілограми"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_dish__write_uid
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_ingredient__write_uid
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order__write_uid
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order_line__write_uid
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order_split_wizard__write_uid
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order_split_wizard_line__write_uid
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_recipe_line__write_uid
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_table__write_uid
+msgid "Last Updated by"
+msgstr "Оновлено"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_dish__write_date
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_ingredient__write_date
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order__write_date
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order_line__write_date
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order_split_wizard__write_date
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order_split_wizard_line__write_date
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_recipe_line__write_date
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_table__write_date
+msgid "Last Updated on"
+msgstr "Дата оновлення"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order_split_wizard__line_ids
+msgid "Lines"
+msgstr "Рядки"
+
+#. module: cafe_manage
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_order_kanban
+msgid "Lines:"
+msgstr "Рядки:"
+
+#. module: cafe_manage
+#: model:ir.model.fields.selection,name:cafe_manage.selection__rest_ingredient__uom__l
+msgid "Liters"
+msgstr "Літри"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_res_partner__loyalty_points
+#: model:ir.model.fields,field_description:cafe_manage.field_res_users__loyalty_points
+msgid "Loyalty Points"
+msgstr "Бали лояльності"
+
+#. module: cafe_manage
+#: model:ir.model.fields.selection,name:cafe_manage.selection__rest_dish__category__main
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_dish_search
+msgid "Main Course"
+msgstr "Основна страва"
+
+#. module: cafe_manage
+#: model:ir.model.fields.selection,name:cafe_manage.selection__rest_order_split_wizard__mode__manual
+msgid "Manually by Line"
+msgstr "Вручну за позиціями"
+
+#. module: cafe_manage
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_order_form
+msgid "Mark Ready"
+msgstr "Позначити готовим"
+
+#. module: cafe_manage
+#: model:ir.ui.menu,name:cafe_manage.menu_cafe_menu
+msgid "Menu"
+msgstr "Меню"
+
+#. module: cafe_manage
+#: model:ir.model.fields.selection,name:cafe_manage.selection__rest_ingredient__uom__ml
+msgid "Milliliters"
+msgstr "Мілілітри"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_dish__name
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_ingredient__name
+msgid "Name"
+msgstr "Назва"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order_split_wizard__guest_count
+msgid "Number of Guests"
+msgstr "Кількість гостей"
+
+#. module: cafe_manage
+#: model:ir.model.fields,help:cafe_manage.field_rest_order_line__check_number
+msgid "Number of the receipt this line is assigned to when the bill is split."
+msgstr "Номер чека, до якого прив'язується цей рядок при розділенні рахунку."
+
+#. module: cafe_manage
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_order_kanban
+msgid "Open"
+msgstr "Відкрити"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order_line__order_id
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order_split_wizard__order_id
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_order_form
+msgid "Order"
+msgstr "Ордер"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order__date_order
+msgid "Order Date"
+msgstr "Дата ордера"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order_split_wizard_line__order_line_id
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_order_line_form
+msgid "Order Line"
+msgstr "Позиція ордера"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order__order_line_ids
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_order_form
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_order_line_list
+msgid "Order Lines"
+msgstr "Позиції ордера"
+
+#. module: cafe_manage
+#: model:ir.actions.report,name:cafe_manage.action_report_rest_order
+msgid "Order Receipt"
+msgstr "Чек ордера"
+
+#. module: cafe_manage
+#: model:ir.actions.report,name:cafe_manage.action_report_rest_order_preview
+msgid "Order Receipt (Preview)"
+msgstr "Чек ордера (попередній перегляд)"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order__name
+msgid "Order Reference"
+msgstr "Номер ордера"
+
+#. module: cafe_manage
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_dish_form
+msgid "Ordered"
+msgstr "Замовлено"
+
+#. module: cafe_manage
+#: model:ir.actions.act_window,name:cafe_manage.action_rest_order
+#: model:ir.ui.menu,name:cafe_manage.menu_cafe_order
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_order_list
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_order_search
+msgid "Orders"
+msgstr "Ордери"
+
+#. module: cafe_manage
+#: model:ir.model.fields.selection,name:cafe_manage.selection__hr_employee__role__other
+msgid "Other"
+msgstr "Інше"
+
+#. module: cafe_manage
+#: model:ir.model.fields.selection,name:cafe_manage.selection__rest_order__state__paid
+msgid "Paid"
+msgstr "Оплачено"
+
+#. module: cafe_manage
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_order_form
+msgid "Pay"
+msgstr "Оплатити"
+
+#. module: cafe_manage
+#: model:ir.actions.act_window,name:cafe_manage.action_rest_order_popular_dishes
+#: model:ir.ui.menu,name:cafe_manage.menu_cafe_popular_dishes
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_order_line_graph
+msgid "Popular Dishes"
+msgstr "Популярні страви"
+
+#. module: cafe_manage
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_order_form
+msgid "Preview Receipt"
+msgstr "Попередній перегляд чека"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_dish__price
+#: model_terms:ir.ui.view,arch_db:cafe_manage.report_rest_order_document
+msgid "Price"
+msgstr "Ціна"
+
+#. module: cafe_manage
+#: model_terms:ir.ui.view,arch_db:cafe_manage.report_rest_order_document
+msgid "Qty"
+msgstr "К-сть"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order_line__qty
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order_split_wizard_line__qty
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_recipe_line__qty
+msgid "Quantity"
+msgstr "Кількість"
+
+#. module: cafe_manage
+#: model:ir.model.fields.selection,name:cafe_manage.selection__rest_order__state__ready
+msgid "Ready to Serve"
+msgstr "Готово до подачі"
+
+#. module: cafe_manage
+#: model_terms:ir.ui.view,arch_db:cafe_manage.report_rest_order_document
+msgid "Receipt"
+msgstr "Чек"
+
+#. module: cafe_manage
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_dish_form
+msgid "Recipe"
+msgstr "Рецепт"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_dish__recipe_line_ids
+msgid "Recipe Lines"
+msgstr "Рядки рецепта"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_table__seats
+msgid "Seats"
+msgstr "Місця"
+
+#. module: cafe_manage
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_order_form
+msgid "Serve"
+msgstr "Подати"
+
+#. module: cafe_manage
+#: model:ir.model.fields.selection,name:cafe_manage.selection__rest_order__state__served
+msgid "Served"
+msgstr "Подано"
+
+#. module: cafe_manage
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_order_split_wizard_form
+msgid "Split"
+msgstr "Розділити"
+
+#. module: cafe_manage
+#: model:ir.actions.act_window,name:cafe_manage.action_rest_order_split_wizard
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_order_form
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_order_split_wizard_form
+msgid "Split Bill"
+msgstr "Розділити рахунок"
+
+#. module: cafe_manage
+#: model:ir.model,name:cafe_manage.model_rest_order_split_wizard
+msgid "Split Cafe Order Bill"
+msgstr "Розділення рахунку ордера кафе"
+
+#. module: cafe_manage
+#: model:ir.model,name:cafe_manage.model_rest_order_split_wizard_line
+msgid "Split Cafe Order Bill Line"
+msgstr "Рядок розділення рахунку ордера кафе"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order__split_from_id
+msgid "Split From"
+msgstr "Розділено з"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order_split_wizard__mode
+msgid "Split Mode"
+msgstr "Режим розділення"
+
+#. module: cafe_manage
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_order_form
+msgid "Start Cooking"
+msgstr "Почати готування"
+
+#. module: cafe_manage
+#: model:ir.model.fields.selection,name:cafe_manage.selection__rest_dish__category__starter
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_dish_search
+msgid "Starter"
+msgstr "Закуска"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order__state
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_order_search
+msgid "Status"
+msgstr "Статус"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order__amount_subtotal
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order_line__price_subtotal
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order_split_wizard_line__price_subtotal
+#: model_terms:ir.ui.view,arch_db:cafe_manage.report_rest_order_document
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_order_form
+msgid "Subtotal"
+msgstr "Підсумок"
+
+#. module: cafe_manage
+#. odoo-python
+#: code:addons/cafe_manage/models/rest_table.py:0
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order__table_id
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_order_search
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_table_form
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_table_list
+#, python-format
+msgid "Table"
+msgstr "Столик"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_table__number
+msgid "Table Number"
+msgstr "Номер столика"
+
+#. module: cafe_manage
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_order_kanban
+msgid "Table:"
+msgstr "Столик:"
+
+#. module: cafe_manage
+#: model:ir.actions.act_window,name:cafe_manage.action_rest_table
+#: model:ir.ui.menu,name:cafe_manage.menu_cafe_table
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_table_list
+msgid "Tables"
+msgstr "Столики"
+
+#. module: cafe_manage
+#: model:ir.model.constraint,message:cafe_manage.constraint_rest_recipe_line_dish_ingredient_uniq
+msgid "This ingredient is already part of the dish's recipe."
+msgstr "Цей інгредієнт вже є частиною рецепта страви."
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_dish__order_line_count
+msgid "Times Ordered"
+msgstr "Кількість замовлень"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order__tip_percent
+msgid "Tip %"
+msgstr "Чайові %"
+
+#. module: cafe_manage
+#: model_terms:ir.ui.view,arch_db:cafe_manage.report_rest_order_document
+msgid "Tip ("
+msgstr "Чайові ("
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order__amount_tip
+msgid "Tip Amount"
+msgstr "Сума чайових"
+
+#. module: cafe_manage
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_order_search
+msgid "Today"
+msgstr "Сьогодні"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order__amount_total
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_order_line_list
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_order_list
+msgid "Total"
+msgstr "Разом"
+
+#. module: cafe_manage
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_order_kanban
+msgid "Total:"
+msgstr "Разом:"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order_line__price_unit
+msgid "Unit Price"
+msgstr "Ціна за одиницю"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_ingredient__uom
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_recipe_line__uom
+msgid "Unit of Measure"
+msgstr "Одиниця виміру"
+
+#. module: cafe_manage
+#: model:ir.model.fields.selection,name:cafe_manage.selection__rest_ingredient__uom__unit
+msgid "Units"
+msgstr "Одиниці"
+
+#. module: cafe_manage
+#: model:res.groups,name:cafe_manage.group_cafe_user
+msgid "User"
+msgstr "Користувач"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order__vat_percent
+msgid "VAT %"
+msgstr "ПДВ %"
+
+#. module: cafe_manage
+#: model_terms:ir.ui.view,arch_db:cafe_manage.report_rest_order_document
+msgid "VAT ("
+msgstr "ПДВ ("
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order__amount_vat
+msgid "VAT Amount"
+msgstr "Сума ПДВ"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_res_partner__is_vip
+#: model:ir.model.fields,field_description:cafe_manage.field_res_users__is_vip
+msgid "VIP Customer"
+msgstr "VIP-клієнт"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order__waiter_id
+#: model:ir.model.fields.selection,name:cafe_manage.selection__hr_employee__role__waiter
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_order_search
+msgid "Waiter"
+msgstr "Офіціант"
+
+#. module: cafe_manage
+#: model_terms:ir.ui.view,arch_db:cafe_manage.view_rest_order_kanban
+msgid "Waiter:"
+msgstr "Офіціант:"
+
+#. module: cafe_manage
+#: model:ir.model.fields,field_description:cafe_manage.field_rest_order_split_wizard_line__wizard_id
+msgid "Wizard"
+msgstr "Майстер"
+
+#. module: cafe_manage
+#: model:rest.dish,name:cafe_manage.demo_dish_margherita
+msgid "Margherita Pizza"
+msgstr "Піца Маргарита"
+
+#. module: cafe_manage
+#: model:rest.dish,name:cafe_manage.demo_dish_cappuccino
+msgid "Cappuccino"
+msgstr "Капучіно"
+
+#. module: cafe_manage
+#: model:rest.dish,name:cafe_manage.demo_dish_tiramisu
+msgid "Tiramisu"
+msgstr "Тірамісу"
+
+#. module: cafe_manage
+#: model:rest.dish,name:cafe_manage.demo_dish_bruschetta
+msgid "Bruschetta"
+msgstr "Брускетта"
+
+#. module: cafe_manage
+#: model:rest.dish,name:cafe_manage.demo_dish_carbonara
+msgid "Spaghetti Carbonara"
+msgstr "Спагеті Карбонара"
+
+#. module: cafe_manage
+#: model:rest.dish,name:cafe_manage.demo_dish_cheesecake
+msgid "Cheesecake"
+msgstr "Чізкейк"
+
+#. module: cafe_manage
+#: model:rest.dish,name:cafe_manage.demo_dish_orange_juice
+msgid "Orange Juice"
+msgstr "Апельсиновий сік"
+
+#. module: cafe_manage
+#: model:rest.ingredient,name:cafe_manage.demo_ingredient_cheese
+msgid "Cheese"
+msgstr "Сир"
+
+#. module: cafe_manage
+#: model:rest.ingredient,name:cafe_manage.demo_ingredient_dough
+msgid "Dough"
+msgstr "Тісто"
+
+#. module: cafe_manage
+#: model:rest.ingredient,name:cafe_manage.demo_ingredient_coffee_beans
+msgid "Coffee Beans"
+msgstr "Кавові зерна"
+
+#. module: cafe_manage
+#: model:rest.ingredient,name:cafe_manage.demo_ingredient_milk
+msgid "Milk"
+msgstr "Молоко"
+
+#. module: cafe_manage
+#: model:rest.ingredient,name:cafe_manage.demo_ingredient_mascarpone
+msgid "Mascarpone"
+msgstr "Маскарпоне"
+
+#. module: cafe_manage
+#: model:rest.ingredient,name:cafe_manage.demo_ingredient_bread
+msgid "Bread"
+msgstr "Хліб"
+
+#. module: cafe_manage
+#: model:rest.ingredient,name:cafe_manage.demo_ingredient_tomato
+msgid "Tomato"
+msgstr "Помідор"
+
+#. module: cafe_manage
+#: model:rest.ingredient,name:cafe_manage.demo_ingredient_pasta
+msgid "Pasta"
+msgstr "Паста"
+
+#. module: cafe_manage
+#: model:rest.ingredient,name:cafe_manage.demo_ingredient_bacon
+msgid "Bacon"
+msgstr "Бекон"
+
+#. module: cafe_manage
+#: model:rest.ingredient,name:cafe_manage.demo_ingredient_egg
+msgid "Egg"
+msgstr "Яйце"
+
+#. module: cafe_manage
+#: model:rest.ingredient,name:cafe_manage.demo_ingredient_biscuit
+msgid "Biscuit"
+msgstr "Бісквіт"
+
+#. module: cafe_manage
+#: model:rest.ingredient,name:cafe_manage.demo_ingredient_orange
+msgid "Orange"
+msgstr "Апельсин"

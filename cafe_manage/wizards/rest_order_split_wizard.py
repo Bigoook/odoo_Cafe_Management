@@ -41,6 +41,26 @@ class RestOrderSplitWizard(models.TransientModel):
             ]
         return res
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            vals['line_ids'] = self._clean_line_commands(vals.get('line_ids'))
+        return super().create(vals_list)
+
+    def write(self, vals):
+        if 'line_ids' in vals:
+            vals = dict(vals)
+            vals['line_ids'] = self._clean_line_commands(vals.get('line_ids'))
+        return super().write(vals)
+
+    def _clean_line_commands(self, commands):
+        if not commands:
+            return commands
+        return [
+            cmd for cmd in commands
+            if cmd[0] != 0 or cmd[2].get('order_line_id')
+        ]
+
     def action_split(self):
         self.ensure_one()
         order = self.order_id
@@ -76,12 +96,17 @@ class RestOrderSplitWizard(models.TransientModel):
                 'tip_percent': order.tip_percent,
                 'vat_percent': order.vat_percent,
                 'split_from_id': order.id,
+                'state': order.state,
                 'order_line_ids': new_lines,
             })
 
     def _split_manual(self, order):
         if not self.line_ids:
             raise UserError(self.env._("No lines to split."))
+        if any(not line.order_line_id for line in self.line_ids):
+            raise UserError(self.env._(
+                "Every split line must reference an order line."
+            ))
 
         check_numbers = sorted(set(self.line_ids.mapped('check_number')))
         order_model = self.env['rest.order']
@@ -105,6 +130,7 @@ class RestOrderSplitWizard(models.TransientModel):
                 'tip_percent': order.tip_percent,
                 'vat_percent': order.vat_percent,
                 'split_from_id': order.id,
+                'state': order.state,
                 'order_line_ids': new_lines,
             })
 

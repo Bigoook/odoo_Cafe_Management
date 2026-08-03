@@ -185,9 +185,6 @@
             <field name="name">Petro Cook</field>
             <field name="role">cook</field>
         </record>
-
-        <!-- One order per status, so every kanban column has at least one card -->
-
         <record id="demo_order_1" model="rest.order">
             <field name="table_id" ref="demo_table_1"/>
             <field name="partner_id" ref="demo_partner_customer"/>

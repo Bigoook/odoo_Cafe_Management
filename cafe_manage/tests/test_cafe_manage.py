@@ -98,14 +98,15 @@ class TestCafeManage(TransactionCase):
             'qty': 15,
             'price_unit': 100.0,
         })
-        # subtotal/total = 1500 -> 150 loyalty points -> VIP (threshold 100)
+        # subtotal = 1500, VAT 20% -> total = 1800 -> 180 loyalty points
+        # -> VIP (threshold 100)
         order.action_confirm()
         order.action_cooking()
         order.action_ready()
         order.action_serve()
         order.action_pay()
         self.assertEqual(order.state, 'paid')
-        self.assertEqual(self.partner.loyalty_points, 150)
+        self.assertEqual(self.partner.loyalty_points, 180)
         self.assertTrue(self.partner.is_vip)
 
     def test_12_employee_active_order_count(self):
@@ -153,11 +154,11 @@ class TestCafeManage(TransactionCase):
         wizard = self.env['rest.order.split.wizard'].create({
             'order_id': order.id,
             'mode': 'manual',
+            'line_ids': [
+                (0, 0, {'order_line_id': line_1.id, 'check_number': 1}),
+                (0, 0, {'order_line_id': line_2.id, 'check_number': 2}),
+            ],
         })
-        wl1 = wizard.line_ids.filtered(lambda wl: wl.order_line_id == line_1)
-        wl2 = wizard.line_ids.filtered(lambda wl: wl.order_line_id == line_2)
-        wl1.check_number = 1
-        wl2.check_number = 2
         wizard.action_split()
         self.assertEqual(order.state, 'cancelled')
         new_orders = self.env['rest.order'].search([('split_from_id', '=', order.id)])
@@ -210,4 +211,4 @@ class TestCafeManage(TransactionCase):
         order.action_ready()
         order.write({'state': 'served'})
         order.write({'state': 'paid'})
-        self.assertEqual(self.partner.loyalty_points, 100)
+        self.assertEqual(self.partner.loyalty_points, 120)

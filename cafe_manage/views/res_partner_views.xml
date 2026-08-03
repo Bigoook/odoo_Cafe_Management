@@ -13,8 +13,8 @@
                 </button>
             </xpath>
             <xpath expr="//field[@name='category_id']" position="after">
-                <field name="loyalty_points"/>
-                <field name="is_vip" widget="boolean_toggle"/>
+                <field name="loyalty_points" groups="cafe_manage.group_cafe_admin"/>
+                <field name="is_vip" widget="boolean_toggle" groups="cafe_manage.group_cafe_admin"/>
             </xpath>
         </field>
     </record>

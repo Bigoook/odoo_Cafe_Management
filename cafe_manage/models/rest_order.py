@@ -17,6 +17,7 @@ class RestOrder(models.Model):
     waiter_id = fields.Many2one(
         'hr.employee', string="Waiter",
         domain=[('role', '=', 'waiter')],
+        default=lambda self: self._default_waiter(),
     )
     date_order = fields.Datetime(
         string="Order Date", required=True, default=fields.Datetime.now
@@ -81,6 +82,13 @@ class RestOrder(models.Model):
             order.amount_vat = vat
             order.amount_total = subtotal + tip + vat
 
+    def _default_waiter(self):
+        """Return the current user's employee card if that employee is a waiter."""
+        return self.env['hr.employee'].search([
+            ('user_id', '=', self.env.uid),
+            ('role', '=', 'waiter'),
+        ], limit=1).id
+
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
@@ -88,6 +96,8 @@ class RestOrder(models.Model):
                 vals['name'] = self.env['ir.sequence'].next_by_code(
                     'rest.order'
                 ) or self.env._('New')
+            if not vals.get('waiter_id'):
+                vals['waiter_id'] = self._default_waiter()
         return super().create(vals_list)
 
     def write(self, vals):
@@ -116,6 +126,17 @@ class RestOrder(models.Model):
                 order.partner_id.add_loyalty_points(order.amount_total)
 
         return res
+
+    def unlink(self):
+        for order in self:
+            if order.state not in ('draft', 'cancelled'):
+                raise UserError(self.env._(
+                    "Order %(name)s cannot be deleted in '%(state)s' state. "
+                    "Cancel it first.",
+                    name=order.name,
+                    state=order.state,
+                ))
+        return super().unlink()
 
     def action_confirm(self):
         self.write({'state': 'confirmed'})

@@ -10,7 +10,7 @@
         <span style="background:rgba(255, 255, 255, 0.12); border:1px solid rgba(255, 255, 255, 0.25); border-radius:12px; padding:10px 18px; font-size:14px; font-weight:600; color:#fff; backdrop-filter:blur(2px)">🍳 Kitchen Kanban</span>
         <span style="background:rgba(255, 255, 255, 0.12); border:1px solid rgba(255, 255, 255, 0.25); border-radius:12px; padding:10px 18px; font-size:14px; font-weight:600; color:#fff; backdrop-filter:blur(2px)">⭐ Loyalty Program</span>
         <span style="background:rgba(255, 255, 255, 0.12); border:1px solid rgba(255, 255, 255, 0.25); border-radius:12px; padding:10px 18px; font-size:14px; font-weight:600; color:#fff; backdrop-filter:blur(2px)">🧾 Split Bill</span>
-        <span style="background:rgba(255, 255, 255, 0.12); border:1px solid rgba(255, 255, 255, 0.25); border-radius:12px; padding:10px 18px; font-size:14px; font-weight:600; color:#fff; backdrop-filter:blur(2px)">🔐 2 Access Levels</span>
+        <span style="background:rgba(255, 255, 255, 0.12); border:1px solid rgba(255, 255, 255, 0.25); border-radius:12px; padding:10px 18px; font-size:14px; font-weight:600; color:#fff; backdrop-filter:blur(2px)">🔐 3 Access Levels</span>
     </div>
 </div>
 
@@ -71,20 +71,24 @@
     <div style="background:linear-gradient(180deg, #3c2010, #5c2a0f); color:#fff; border-radius:20px; padding:44px 32px">
         <div style="text-align:center" align="center">
             <div style="font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#f0b077; margin-bottom:8px">Role-Based Access</div>
-            <h2 style="font-size:28px; font-weight:800; color:#fff; margin:0 0 12px">Two roles, one inherits the other</h2>
-            <p style="color:#f0e2d3; font-size:16px; max-width:680px; margin:0 0 32px; margin-left:auto; margin-right:auto">The Administrator group automatically includes every right of the User group &mdash; access setup is a single checkbox.</p>
+            <h2 style="font-size:28px; font-weight:800; color:#fff; margin:0 0 12px">Three roles, one inherits the rest</h2>
+            <p style="color:#f0e2d3; font-size:16px; max-width:680px; margin:0 0 32px; margin-left:auto; margin-right:auto">The Administrator group automatically includes every right of the User group, while the Cook role is dedicated to the menu and kitchen &mdash; access setup stays a single checkbox.</p>
         </div>
 
-        <div style="display:flex; align-items:stretch; justify-content:center; gap:0; margin:36px 0 32px; flex-wrap:wrap">
-            <div style="display:flex; align-items:center; gap:10px"><div style="background:rgba(255, 255, 255, 0.08); border:1px solid rgba(255, 255, 255, 0.25); border-radius:12px; padding:14px 20px; font-weight:700; font-size:14.5px; min-width:140px; text-align:center" align="center">User &middot; Waiter</div></div>
-            <div style="color:#f0b077; font-size:20px; margin:0 6px; align-self:center">→</div>
-            <div style="display:flex; align-items:center; gap:10px"><div style="background:linear-gradient(135deg, #e08a3e, #f0b077); border:1px solid rgba(255, 255, 255, 0.25); border-radius:12px; padding:14px 20px; font-weight:700; font-size:14.5px; min-width:140px; text-align:center; border-color:transparent; color:#3c2010" align="center">Administrator</div></div>
+        <div style="display:flex; align-items:stretch; justify-content:center; gap:14px; margin:36px 0 32px; flex-wrap:wrap">
+            <div style="background:rgba(255, 255, 255, 0.08); border:1px solid rgba(255, 255, 255, 0.25); border-radius:12px; padding:14px 20px; font-weight:700; font-size:14.5px; min-width:140px; text-align:center" align="center">User &middot; Waiter</div>
+            <div style="background:rgba(255, 255, 255, 0.08); border:1px solid rgba(255, 255, 255, 0.25); border-radius:12px; padding:14px 20px; font-weight:700; font-size:14.5px; min-width:140px; text-align:center" align="center">Cook</div>
+            <div style="background:linear-gradient(135deg, #e08a3e, #f0b077); border:1px solid rgba(255, 255, 255, 0.25); border-radius:12px; padding:14px 20px; font-weight:700; font-size:14.5px; min-width:140px; text-align:center; border-color:transparent; color:#3c2010" align="center">Administrator</div>
         </div>
 
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px">
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px">
             <div style="background:rgba(255, 255, 255, 0.06); border:1px solid rgba(255, 255, 255, 0.16); border-radius:12px; padding:16px 14px">
                 <b style="display:block; margin-bottom:6px; font-size:14px; color:#f0b077">User &middot; Waiter</b>
-                <span style="font-size:13px; color:#f0e2d3; line-height:1.45">creates and views orders and menu data, cannot delete reference data (dishes, ingredients, tables)</span>
+                <span style="font-size:13px; color:#f0e2d3; line-height:1.45">creates and views orders, reads the menu, cannot delete reference data (dishes, ingredients, tables)</span>
+            </div>
+            <div style="background:rgba(255, 255, 255, 0.06); border:1px solid rgba(255, 255, 255, 0.16); border-radius:12px; padding:16px 14px">
+                <b style="display:block; margin-bottom:6px; font-size:14px; color:#f0b077">Cook</b>
+                <span style="font-size:13px; color:#f0e2d3; line-height:1.45">manages the menu (dishes, ingredients, recipes), views the kitchen board but cannot create or modify orders</span>
             </div>
             <div style="background:rgba(255, 255, 255, 0.06); border:1px solid rgba(255, 255, 255, 0.16); border-radius:12px; padding:16px 14px">
                 <b style="display:block; margin-bottom:6px; font-size:14px; color:#f0b077">Administrator</b>

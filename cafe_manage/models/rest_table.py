@@ -19,4 +19,4 @@ class RestTable(models.Model):
     @api.depends('number')
     def _compute_display_name(self):
         for record in self:
-            record.display_name = f"Table {record.number}"
+            record.display_name = f"{self.env._('Table')} {record.number}"

@@ -7,7 +7,7 @@ class RestDish(models.Model):
     _description = 'Cafe Dish'
     _order = 'category, name'
 
-    name = fields.Char(required=True)
+    name = fields.Char(required=True, translate=True)
     price = fields.Float(required=True, digits=(16, 2))
     category = fields.Selection(
         selection=[

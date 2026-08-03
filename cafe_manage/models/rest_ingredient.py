@@ -7,7 +7,7 @@ class RestIngredient(models.Model):
     _description = 'Cafe Ingredient'
     _order = 'name'
 
-    name = fields.Char(required=True)
+    name = fields.Char(required=True, translate=True)
     uom = fields.Selection(
         selection=[
             ('g', 'Grams'),
