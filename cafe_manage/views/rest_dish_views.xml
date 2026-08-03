@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_rest_dish_list" model="ir.ui.view">
+        <field name="name">rest.dish.list</field>
+        <field name="model">rest.dish</field>
+        <field name="arch" type="xml">
+            <list string="Dishes">
+                <field name="name"/>
+                <field name="category"/>
+                <field name="price"/>
+                <field name="active" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_rest_dish_form" model="ir.ui.view">
+        <field name="name">rest.dish.form</field>
+        <field name="model">rest.dish</field>
+        <field name="arch" type="xml">
+            <form string="Dish">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_orders" type="object"
+                                class="oe_stat_button" icon="fa-cutlery">
+                            <field name="order_line_count" widget="statinfo" string="Ordered"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger"
+                            invisible="active"/>
+                    <group>
+                        <field name="active" invisible="1"/>
+                        <field name="name"/>
+                        <field name="category"/>
+                        <field name="price"/>
+                    </group>
+                    <notebook>
+                        <page string="Recipe" name="recipe">
+                            <field name="recipe_line_ids">
+                                <list editable="bottom">
+                                    <field name="ingredient_id"/>
+                                    <field name="qty"/>
+                                    <field name="uom"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_rest_dish_search" model="ir.ui.view">
+        <field name="name">rest.dish.search</field>
+        <field name="model">rest.dish</field>
+        <field name="arch" type="xml">
+            <search string="Dishes">
+                <field name="name"/>
+                <filter string="Starter" name="filter_starter" domain="[('category','=','starter')]"/>
+                <filter string="Main Course" name="filter_main" domain="[('category','=','main')]"/>
+                <filter string="Dessert" name="filter_dessert" domain="[('category','=','dessert')]"/>
+                <filter string="Drink" name="filter_drink" domain="[('category','=','drink')]"/>
+                <group>
+                    <filter string="Category" name="group_category" context="{'group_by':'category'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_rest_dish" model="ir.actions.act_window">
+        <field name="name">Dishes</field>
+        <field name="res_model">rest.dish</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_rest_order_split_wizard_form" model="ir.ui.view">
+        <field name="name">rest.order.split.wizard.form</field>
+        <field name="model">rest.order.split.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Split Bill">
+                <group>
+                    <field name="order_id" invisible="1"/>
+                    <field name="mode" widget="radio"/>
+                    <field name="guest_count" invisible="mode != 'equal'"/>
+                </group>
+                <field name="line_ids" invisible="mode != 'manual'">
+                    <list editable="bottom">
+                        <field name="order_line_id" readonly="1"/>
+                        <field name="dish_id" readonly="1"/>
+                        <field name="qty" readonly="1"/>
+                        <field name="price_subtotal" readonly="1"/>
+                        <field name="check_number"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_split" type="object" string="Split"
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_rest_order_split_wizard" model="ir.actions.act_window">
+        <field name="name">Split Bill</field>
+        <field name="res_model">rest.order.split.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

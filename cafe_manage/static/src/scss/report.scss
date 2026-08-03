@@ -1,0 +1,21 @@
+.o_cafe_receipt {
+    font-family: "DejaVu Sans", "Arial", sans-serif !important;
+
+    h2 {
+        margin-bottom: 0.5rem;
+    }
+}
+
+.o_cafe_receipt_table {
+    th, td {
+        font-family: "DejaVu Sans", "Arial", sans-serif !important;
+    }
+}
+
+.o_cafe_receipt_totals {
+    .o_cafe_receipt_total_line {
+        border-top: 1px solid #333;
+        padding-top: 4px;
+        margin-top: 4px;
+    }
+}

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="module_category_cafe" model="ir.module.category">
+        <field name="name">Cafe</field>
+        <field name="description">Access rights for the Cafe Management module</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="privilege_cafe" model="res.groups.privilege">
+        <field name="name">Cafe</field>
+        <field name="category_id" ref="module_category_cafe"/>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="group_cafe_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="privilege_id" ref="privilege_cafe"/>
+        <field name="comment">
+            Waiter: can create/view orders and menu, cannot delete
+            reference data (dishes, ingredients, tables).
+        </field>
+    </record>
+
+    <record id="group_cafe_admin" model="res.groups">
+        <field name="name">Administrator</field>
+        <field name="privilege_id" ref="privilege_cafe"/>
+        <field name="implied_ids" eval="[Command.link(ref('group_cafe_user'))]"/>
+        <field name="comment">
+            Manager: full access to all cafe models.
+        </field>
+    </record>
+
+</odoo>

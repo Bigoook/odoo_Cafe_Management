@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_rest_ingredient_list" model="ir.ui.view">
+        <field name="name">rest.ingredient.list</field>
+        <field name="model">rest.ingredient</field>
+        <field name="arch" type="xml">
+            <list string="Ingredients">
+                <field name="name"/>
+                <field name="uom"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_rest_ingredient_form" model="ir.ui.view">
+        <field name="name">rest.ingredient.form</field>
+        <field name="model">rest.ingredient</field>
+        <field name="arch" type="xml">
+            <form string="Ingredient">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger"
+                            invisible="active"/>
+                    <group>
+                        <field name="active" invisible="1"/>
+                        <field name="name"/>
+                        <field name="uom"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_rest_ingredient" model="ir.actions.act_window">
+        <field name="name">Ingredients</field>
+        <field name="res_model">rest.ingredient</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_partner_form_cafe_inherit" model="ir.ui.view">
+        <field name="name">res.partner.form.cafe.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
+                <button name="action_view_cafe_orders" type="object"
+                        class="oe_stat_button" icon="fa-cutlery">
+                    <field name="cafe_order_count" widget="statinfo" string="Cafe Orders"/>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='category_id']" position="after">
+                <field name="loyalty_points"/>
+                <field name="is_vip" widget="boolean_toggle"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

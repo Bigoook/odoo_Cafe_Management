@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_rest_order_list" model="ir.ui.view">
+        <field name="name">rest.order.list</field>
+        <field name="model">rest.order</field>
+        <field name="arch" type="xml">
+            <list string="Orders" decoration-muted="state == 'cancelled'">
+                <field name="name"/>
+                <field name="table_id"/>
+                <field name="partner_id"/>
+                <field name="waiter_id"/>
+                <field name="date_order"/>
+                <field name="state" widget="badge"/>
+                <field name="amount_total" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_rest_order_form" model="ir.ui.view">
+        <field name="name">rest.order.form</field>
+        <field name="model">rest.order</field>
+        <field name="arch" type="xml">
+            <form string="Order">
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm"
+                            invisible="state != 'draft'" class="oe_highlight"/>
+                    <button name="action_cooking" type="object" string="Start Cooking"
+                            invisible="state != 'confirmed'" class="oe_highlight"/>
+                    <button name="action_ready" type="object" string="Mark Ready"
+                            invisible="state != 'cooking'" class="oe_highlight"/>
+                    <button name="action_serve" type="object" string="Serve"
+                            invisible="state != 'ready'" class="oe_highlight"/>
+                    <button name="action_pay" type="object" string="Pay"
+                            invisible="state != 'served'" class="oe_highlight"/>
+                    <button name="action_open_split_wizard" type="object" string="Split Bill"
+                            invisible="state in ('draft','paid','cancelled')"/>
+                    <button name="%(action_report_rest_order_preview)d" type="action"
+                            string="Preview Receipt" icon="fa-eye"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state in ('paid','cancelled')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,confirmed,cooking,ready,served,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="table_id"/>
+                            <field name="partner_id"/>
+                            <field name="waiter_id"/>
+                        </group>
+                        <group>
+                            <field name="date_order"/>
+                            <field name="split_from_id" readonly="1" invisible="not split_from_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Order Lines" name="order_lines">
+                            <field name="order_line_ids">
+                                <list editable="bottom">
+                                    <field name="dish_id"/>
+                                    <field name="qty"/>
+                                    <field name="price_unit"/>
+                                    <field name="price_subtotal" sum="Subtotal"/>
+                                    <field name="check_number"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer">
+                                <field name="tip_percent"/>
+                                <field name="vat_percent"/>
+                                <field name="amount_subtotal"/>
+                                <field name="amount_tip"/>
+                                <field name="amount_vat"/>
+                                <field name="amount_total" class="oe_subtotal_footer_separator"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_rest_order_kanban" model="ir.ui.view">
+        <field name="name">rest.order.kanban</field>
+        <field name="model">rest.order</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column o_rest_order_kanban" quick_create="false">
+                <field name="state"/>
+                <field name="name"/>
+                <field name="table_id"/>
+                <field name="waiter_id"/>
+                <field name="amount_total"/>
+                <field name="order_line_ids"/>
+                <templates>
+                    <t t-name="menu">
+                        <a role="menuitem" type="open" class="dropdown-item">Open</a>
+                    </t>
+                    <t t-name="card">
+                        <div t-attf-class="o_kanban_card_header o_rest_state_#{record.state.raw_value}">
+                            <strong><field name="name"/></strong>
+                        </div>
+                        <div t-if="record.table_id.raw_value">
+                            Table: <field name="table_id"/>
+                        </div>
+                        <div t-if="record.waiter_id.raw_value">
+                            Waiter: <field name="waiter_id"/>
+                        </div>
+                        <div t-if="record.order_line_ids.raw_value.length">
+                            Lines: <t t-esc="record.order_line_ids.raw_value.length"/>
+                        </div>
+                        <div>
+                            Total: <field name="amount_total"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_rest_order_line_list" model="ir.ui.view">
+        <field name="name">rest.order.line.list</field>
+        <field name="model">rest.order.line</field>
+        <field name="arch" type="xml">
+            <list string="Order Lines">
+                <field name="order_id"/>
+                <field name="dish_id"/>
+                <field name="qty"/>
+                <field name="price_unit"/>
+                <field name="price_subtotal" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_rest_order_line_form" model="ir.ui.view">
+        <field name="name">rest.order.line.form</field>
+        <field name="model">rest.order.line</field>
+        <field name="arch" type="xml">
+            <form string="Order Line">
+                <sheet>
+                    <group>
+                        <field name="order_id"/>
+                        <field name="dish_id"/>
+                        <field name="qty"/>
+                        <field name="price_unit"/>
+                        <field name="price_subtotal"/>
+                        <field name="check_number"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_rest_order_line_graph" model="ir.ui.view">
+        <field name="name">rest.order.line.graph</field>
+        <field name="model">rest.order.line</field>
+        <field name="arch" type="xml">
+            <graph string="Popular Dishes" type="bar">
+                <field name="dish_id"/>
+                <field name="qty" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_rest_order_search" model="ir.ui.view">
+        <field name="name">rest.order.search</field>
+        <field name="model">rest.order</field>
+        <field name="arch" type="xml">
+            <search string="Orders">
+                <field name="name"/>
+                <field name="table_id"/>
+                <field name="waiter_id"/>
+                <field name="partner_id"/>
+                <filter string="Today" name="filter_today"
+                        domain="[('date_order','&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter string="Status" name="group_state" context="{'group_by':'state'}"/>
+                    <filter string="Waiter" name="group_waiter" context="{'group_by':'waiter_id'}"/>
+                    <filter string="Table" name="group_table" context="{'group_by':'table_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_rest_order" model="ir.actions.act_window">
+        <field name="name">Orders</field>
+        <field name="res_model">rest.order</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+
+    <record id="action_rest_order_popular_dishes" model="ir.actions.act_window">
+        <field name="name">Popular Dishes</field>
+        <field name="res_model">rest.order.line</field>
+        <field name="view_mode">graph,list</field>
+        <field name="view_id" ref="view_rest_order_line_graph"/>
+        <field name="domain">[('order_id.state', 'not in', ('draft', 'cancelled'))]</field>
+    </record>
+
+</odoo>

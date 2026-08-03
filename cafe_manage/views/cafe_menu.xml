@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_cafe_root" name="Cafe"
+              web_icon="cafe_manage,static/description/icon.png"
+              sequence="10"/>
+
+    <menuitem id="menu_cafe_menu" name="Menu"
+              parent="menu_cafe_root" sequence="10"/>
+    <menuitem id="menu_cafe_dish" name="Dishes"
+              parent="menu_cafe_menu" action="action_rest_dish" sequence="10"/>
+    <menuitem id="menu_cafe_ingredient" name="Ingredients"
+              parent="menu_cafe_menu" action="action_rest_ingredient" sequence="20"/>
+
+    <menuitem id="menu_cafe_hall" name="Hall"
+              parent="menu_cafe_root" sequence="20"/>
+    <menuitem id="menu_cafe_table" name="Tables"
+              parent="menu_cafe_hall" action="action_rest_table" sequence="10"/>
+
+    <menuitem id="menu_cafe_order" name="Orders"
+              parent="menu_cafe_root" action="action_rest_order" sequence="30"/>
+
+    <menuitem id="menu_cafe_analytics" name="Analytics"
+              parent="menu_cafe_root" sequence="40"/>
+    <menuitem id="menu_cafe_popular_dishes" name="Popular Dishes"
+              parent="menu_cafe_analytics" action="action_rest_order_popular_dishes" sequence="10"/>
+
+    <menuitem id="menu_cafe_config" name="Configuration"
+              parent="menu_cafe_root" sequence="50"
+              groups="group_cafe_admin"/>
+    <menuitem id="menu_cafe_config_groups" name="Access Groups"
+              parent="menu_cafe_config" action="base.action_res_groups" sequence="10"/>
+
+</odoo>

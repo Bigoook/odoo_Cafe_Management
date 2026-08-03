@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- The standard Odoo administrator (base.user_admin) automatically
+             gets the "Cafe / Administrator" group when the module is
+             installed, so that all menus and data of the module are visible
+             right away without manually assigning the group via
+             Settings → Users. -->
+        <record id="base.user_admin" model="res.users">
+            <field name="group_ids" eval="[Command.link(ref('group_cafe_admin'))]"/>
+        </record>
+
+    </data>
+</odoo>

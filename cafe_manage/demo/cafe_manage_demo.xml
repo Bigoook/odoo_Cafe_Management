@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="demo_ingredient_cheese" model="rest.ingredient">
+            <field name="name">Cheese</field>
+            <field name="uom">g</field>
+        </record>
+        <record id="demo_ingredient_dough" model="rest.ingredient">
+            <field name="name">Dough</field>
+            <field name="uom">g</field>
+        </record>
+        <record id="demo_ingredient_coffee_beans" model="rest.ingredient">
+            <field name="name">Coffee Beans</field>
+            <field name="uom">g</field>
+        </record>
+        <record id="demo_ingredient_milk" model="rest.ingredient">
+            <field name="name">Milk</field>
+            <field name="uom">ml</field>
+        </record>
+        <record id="demo_ingredient_mascarpone" model="rest.ingredient">
+            <field name="name">Mascarpone</field>
+            <field name="uom">g</field>
+        </record>
+        <record id="demo_ingredient_bread" model="rest.ingredient">
+            <field name="name">Bread</field>
+            <field name="uom">g</field>
+        </record>
+        <record id="demo_ingredient_tomato" model="rest.ingredient">
+            <field name="name">Tomato</field>
+            <field name="uom">g</field>
+        </record>
+        <record id="demo_ingredient_pasta" model="rest.ingredient">
+            <field name="name">Pasta</field>
+            <field name="uom">g</field>
+        </record>
+        <record id="demo_ingredient_bacon" model="rest.ingredient">
+            <field name="name">Bacon</field>
+            <field name="uom">g</field>
+        </record>
+        <record id="demo_ingredient_egg" model="rest.ingredient">
+            <field name="name">Egg</field>
+            <field name="uom">g</field>
+        </record>
+        <record id="demo_ingredient_biscuit" model="rest.ingredient">
+            <field name="name">Biscuit</field>
+            <field name="uom">g</field>
+        </record>
+        <record id="demo_ingredient_orange" model="rest.ingredient">
+            <field name="name">Orange</field>
+            <field name="uom">ml</field>
+        </record>
+
+        <record id="demo_dish_margherita" model="rest.dish">
+            <field name="name">Margherita Pizza</field>
+            <field name="category">main</field>
+            <field name="price">180.0</field>
+        </record>
+        <record id="demo_dish_cappuccino" model="rest.dish">
+            <field name="name">Cappuccino</field>
+            <field name="category">drink</field>
+            <field name="price">65.0</field>
+        </record>
+        <record id="demo_dish_tiramisu" model="rest.dish">
+            <field name="name">Tiramisu</field>
+            <field name="category">dessert</field>
+            <field name="price">95.0</field>
+        </record>
+        <record id="demo_dish_bruschetta" model="rest.dish">
+            <field name="name">Bruschetta</field>
+            <field name="category">starter</field>
+            <field name="price">75.0</field>
+        </record>
+        <record id="demo_dish_carbonara" model="rest.dish">
+            <field name="name">Spaghetti Carbonara</field>
+            <field name="category">main</field>
+            <field name="price">210.0</field>
+        </record>
+        <record id="demo_dish_cheesecake" model="rest.dish">
+            <field name="name">Cheesecake</field>
+            <field name="category">dessert</field>
+            <field name="price">110.0</field>
+        </record>
+        <record id="demo_dish_orange_juice" model="rest.dish">
+            <field name="name">Orange Juice</field>
+            <field name="category">drink</field>
+            <field name="price">55.0</field>
+        </record>
+
+        <record id="demo_recipe_line_1" model="rest.recipe.line">
+            <field name="dish_id" ref="demo_dish_margherita"/>
+            <field name="ingredient_id" ref="demo_ingredient_dough"/>
+            <field name="qty">250</field>
+        </record>
+        <record id="demo_recipe_line_2" model="rest.recipe.line">
+            <field name="dish_id" ref="demo_dish_margherita"/>
+            <field name="ingredient_id" ref="demo_ingredient_cheese"/>
+            <field name="qty">120</field>
+        </record>
+        <record id="demo_recipe_line_3" model="rest.recipe.line">
+            <field name="dish_id" ref="demo_dish_cappuccino"/>
+            <field name="ingredient_id" ref="demo_ingredient_coffee_beans"/>
+            <field name="qty">18</field>
+        </record>
+        <record id="demo_recipe_line_4" model="rest.recipe.line">
+            <field name="dish_id" ref="demo_dish_cappuccino"/>
+            <field name="ingredient_id" ref="demo_ingredient_milk"/>
+            <field name="qty">150</field>
+        </record>
+        <record id="demo_recipe_line_5" model="rest.recipe.line">
+            <field name="dish_id" ref="demo_dish_tiramisu"/>
+            <field name="ingredient_id" ref="demo_ingredient_mascarpone"/>
+            <field name="qty">100</field>
+        </record>
+        <record id="demo_recipe_line_6" model="rest.recipe.line">
+            <field name="dish_id" ref="demo_dish_bruschetta"/>
+            <field name="ingredient_id" ref="demo_ingredient_bread"/>
+            <field name="qty">100</field>
+        </record>
+        <record id="demo_recipe_line_7" model="rest.recipe.line">
+            <field name="dish_id" ref="demo_dish_bruschetta"/>
+            <field name="ingredient_id" ref="demo_ingredient_tomato"/>
+            <field name="qty">80</field>
+        </record>
+        <record id="demo_recipe_line_8" model="rest.recipe.line">
+            <field name="dish_id" ref="demo_dish_carbonara"/>
+            <field name="ingredient_id" ref="demo_ingredient_pasta"/>
+            <field name="qty">200</field>
+        </record>
+        <record id="demo_recipe_line_9" model="rest.recipe.line">
+            <field name="dish_id" ref="demo_dish_carbonara"/>
+            <field name="ingredient_id" ref="demo_ingredient_bacon"/>
+            <field name="qty">80</field>
+        </record>
+        <record id="demo_recipe_line_10" model="rest.recipe.line">
+            <field name="dish_id" ref="demo_dish_carbonara"/>
+            <field name="ingredient_id" ref="demo_ingredient_egg"/>
+            <field name="qty">100</field>
+        </record>
+        <record id="demo_recipe_line_11" model="rest.recipe.line">
+            <field name="dish_id" ref="demo_dish_cheesecake"/>
+            <field name="ingredient_id" ref="demo_ingredient_mascarpone"/>
+            <field name="qty">150</field>
+        </record>
+        <record id="demo_recipe_line_12" model="rest.recipe.line">
+            <field name="dish_id" ref="demo_dish_cheesecake"/>
+            <field name="ingredient_id" ref="demo_ingredient_biscuit"/>
+            <field name="qty">80</field>
+        </record>
+        <record id="demo_recipe_line_13" model="rest.recipe.line">
+            <field name="dish_id" ref="demo_dish_orange_juice"/>
+            <field name="ingredient_id" ref="demo_ingredient_orange"/>
+            <field name="qty">300</field>
+        </record>
+
+        <record id="demo_table_1" model="rest.table">
+            <field name="number">1</field>
+            <field name="seats">2</field>
+        </record>
+        <record id="demo_table_2" model="rest.table">
+            <field name="number">2</field>
+            <field name="seats">4</field>
+        </record>
+        <record id="demo_table_3" model="rest.table">
+            <field name="number">3</field>
+            <field name="seats">6</field>
+        </record>
+        <record id="demo_table_4" model="rest.table">
+            <field name="number">4</field>
+            <field name="seats">4</field>
+        </record>
+
+        <record id="demo_partner_customer" model="res.partner">
+            <field name="name">Olena Kravets</field>
+        </record>
+        <record id="demo_partner_customer_2" model="res.partner">
+            <field name="name">Ivan Bondarenko</field>
+        </record>
+
+        <record id="demo_employee_waiter" model="hr.employee">
+            <field name="name">Andriy Waiter</field>
+            <field name="role">waiter</field>
+        </record>
+        <record id="demo_employee_cook" model="hr.employee">
+            <field name="name">Petro Cook</field>
+            <field name="role">cook</field>
+        </record>
+
+        <!-- One order per status, so every kanban column has at least one card -->
+
+        <record id="demo_order_1" model="rest.order">
+            <field name="table_id" ref="demo_table_1"/>
+            <field name="partner_id" ref="demo_partner_customer"/>
+            <field name="waiter_id" ref="demo_employee_waiter"/>
+            <field name="state">confirmed</field>
+            <field name="tip_percent">10</field>
+        </record>
+        <record id="demo_order_2" model="rest.order">
+            <field name="table_id" ref="demo_table_2"/>
+            <field name="waiter_id" ref="demo_employee_waiter"/>
+            <field name="state">cooking</field>
+        </record>
+        <record id="demo_order_3" model="rest.order">
+            <field name="table_id" ref="demo_table_3"/>
+            <field name="waiter_id" ref="demo_employee_waiter"/>
+            <field name="state">served</field>
+        </record>
+        <record id="demo_order_4" model="rest.order">
+            <field name="table_id" ref="demo_table_4"/>
+            <field name="waiter_id" ref="demo_employee_waiter"/>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_order_5" model="rest.order">
+            <field name="table_id" ref="demo_table_1"/>
+            <field name="partner_id" ref="demo_partner_customer_2"/>
+            <field name="waiter_id" ref="demo_employee_waiter"/>
+            <field name="state">ready</field>
+        </record>
+        <record id="demo_order_6" model="rest.order">
+            <field name="table_id" ref="demo_table_2"/>
+            <field name="partner_id" ref="demo_partner_customer"/>
+            <field name="waiter_id" ref="demo_employee_waiter"/>
+            <field name="state">paid</field>
+            <field name="tip_percent">15</field>
+        </record>
+        <record id="demo_order_7" model="rest.order">
+            <field name="table_id" ref="demo_table_3"/>
+            <field name="waiter_id" ref="demo_employee_waiter"/>
+            <field name="state">cancelled</field>
+        </record>
+
+        <record id="demo_order_line_1_1" model="rest.order.line">
+            <field name="order_id" ref="demo_order_1"/>
+            <field name="dish_id" ref="demo_dish_margherita"/>
+            <field name="qty">1</field>
+            <field name="price_unit">180.0</field>
+        </record>
+        <record id="demo_order_line_1_2" model="rest.order.line">
+            <field name="order_id" ref="demo_order_1"/>
+            <field name="dish_id" ref="demo_dish_cappuccino"/>
+            <field name="qty">2</field>
+            <field name="price_unit">65.0</field>
+        </record>
+        <record id="demo_order_line_2_1" model="rest.order.line">
+            <field name="order_id" ref="demo_order_2"/>
+            <field name="dish_id" ref="demo_dish_tiramisu"/>
+            <field name="qty">1</field>
+            <field name="price_unit">95.0</field>
+        </record>
+        <record id="demo_order_line_2_2" model="rest.order.line">
+            <field name="order_id" ref="demo_order_2"/>
+            <field name="dish_id" ref="demo_dish_cappuccino"/>
+            <field name="qty">1</field>
+            <field name="price_unit">65.0</field>
+        </record>
+        <record id="demo_order_line_3_1" model="rest.order.line">
+            <field name="order_id" ref="demo_order_3"/>
+            <field name="dish_id" ref="demo_dish_margherita"/>
+            <field name="qty">2</field>
+            <field name="price_unit">180.0</field>
+        </record>
+        <record id="demo_order_line_3_2" model="rest.order.line">
+            <field name="order_id" ref="demo_order_3"/>
+            <field name="dish_id" ref="demo_dish_tiramisu"/>
+            <field name="qty">1</field>
+            <field name="price_unit">95.0</field>
+        </record>
+        <record id="demo_order_line_4_1" model="rest.order.line">
+            <field name="order_id" ref="demo_order_4"/>
+            <field name="dish_id" ref="demo_dish_bruschetta"/>
+            <field name="qty">1</field>
+            <field name="price_unit">75.0</field>
+        </record>
+        <record id="demo_order_line_5_1" model="rest.order.line">
+            <field name="order_id" ref="demo_order_5"/>
+            <field name="dish_id" ref="demo_dish_carbonara"/>
+            <field name="qty">1</field>
+            <field name="price_unit">210.0</field>
+        </record>
+        <record id="demo_order_line_5_2" model="rest.order.line">
+            <field name="order_id" ref="demo_order_5"/>
+            <field name="dish_id" ref="demo_dish_cappuccino"/>
+            <field name="qty">1</field>
+            <field name="price_unit">65.0</field>
+        </record>
+        <record id="demo_order_line_6_1" model="rest.order.line">
+            <field name="order_id" ref="demo_order_6"/>
+            <field name="dish_id" ref="demo_dish_cheesecake"/>
+            <field name="qty">1</field>
+            <field name="price_unit">110.0</field>
+        </record>
+        <record id="demo_order_line_6_2" model="rest.order.line">
+            <field name="order_id" ref="demo_order_6"/>
+            <field name="dish_id" ref="demo_dish_orange_juice"/>
+            <field name="qty">2</field>
+            <field name="price_unit">55.0</field>
+        </record>
+        <record id="demo_order_line_7_1" model="rest.order.line">
+            <field name="order_id" ref="demo_order_7"/>
+            <field name="dish_id" ref="demo_dish_margherita"/>
+            <field name="qty">1</field>
+            <field name="price_unit">180.0</field>
+        </record>
+
+    </data>
+</odoo>

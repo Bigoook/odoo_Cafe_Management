@@ -1,0 +1,23 @@
+from odoo import fields, models
+
+
+class RestRecipeLine(models.Model):
+
+    _name = 'rest.recipe.line'
+    _description = 'Cafe Recipe Line'
+
+    dish_id = fields.Many2one(
+        'rest.dish', string="Dish", required=True, ondelete='cascade'
+    )
+    ingredient_id = fields.Many2one(
+        'rest.ingredient', string="Ingredient", required=True, ondelete='restrict'
+    )
+    qty = fields.Float(string="Quantity", required=True, default=1.0)
+    uom = fields.Selection(
+        related='ingredient_id.uom', string="Unit of Measure", readonly=True
+    )
+
+    _dish_ingredient_uniq = models.Constraint(
+        'unique(dish_id, ingredient_id)',
+        "This ingredient is already part of the dish's recipe.",
+    )

@@ -1,0 +1,101 @@
+$rest-kanban-column-width: 200px;
+
+.o_rest_order_kanban {
+    --Kanban-column-width: #{$rest-kanban-column-width};
+
+    .o_kanban_group {
+        width: $rest-kanban-column-width !important;
+        min-width: $rest-kanban-column-width !important;
+        max-width: $rest-kanban-column-width !important;
+        flex: 0 0 $rest-kanban-column-width !important;
+    }
+
+    .o_kanban_header,
+    .o_kanban_header * {
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: unset !important;
+    }
+
+    .o_kanban_header {
+        line-height: 1.2;
+    }
+
+    .o_column_title {
+        font-size: 13px;
+    }
+
+    .o_kanban_record {
+        padding: 6px 8px;
+    }
+
+    .o_kanban_card_header {
+        margin: -6px -8px 6px -8px;
+        padding: 6px 8px;
+        border-left: 3px solid transparent;
+        font-size: 13px;
+    }
+
+    .o_rest_state_draft {
+        background-color: #F1EFE8;
+        border-left-color: #888780;
+    }
+
+    .o_rest_state_confirmed {
+        background-color: #E6F1FB;
+        border-left-color: #378ADD;
+    }
+
+    .o_rest_state_cooking {
+        background-color: #FAEEDA;
+        border-left-color: #EF9F27;
+    }
+
+    .o_rest_state_ready {
+        background-color: #EEEDFE;
+        border-left-color: #7F77DD;
+    }
+
+    .o_rest_state_served {
+        background-color: #E1F5EE;
+        border-left-color: #1D9E75;
+    }
+
+    .o_rest_state_paid {
+        background-color: #EAF3DE;
+        border-left-color: #639922;
+    }
+
+    .o_rest_state_cancelled {
+        background-color: #FCEBEB;
+        border-left-color: #E24B4A;
+    }
+
+    .o_kanban_group[data-name="draft"] .o_kanban_header {
+        border-top: 3px solid #888780;
+    }
+
+    .o_kanban_group[data-name="confirmed"] .o_kanban_header {
+        border-top: 3px solid #378ADD;
+    }
+
+    .o_kanban_group[data-name="cooking"] .o_kanban_header {
+        border-top: 3px solid #EF9F27;
+    }
+
+    .o_kanban_group[data-name="ready"] .o_kanban_header {
+        border-top: 3px solid #7F77DD;
+    }
+
+    .o_kanban_group[data-name="served"] .o_kanban_header {
+        border-top: 3px solid #1D9E75;
+    }
+
+    .o_kanban_group[data-name="paid"] .o_kanban_header {
+        border-top: 3px solid #639922;
+    }
+
+    .o_kanban_group[data-name="cancelled"] .o_kanban_header {
+        border-top: 3px solid #E24B4A;
+    }
+}

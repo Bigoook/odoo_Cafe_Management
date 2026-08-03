@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_rest_order_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page o_cafe_receipt">
+                        <h2>
+                            Receipt
+                            <span t-field="o.name"/>
+                        </h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <strong>Table:</strong>
+                                <span t-field="o.table_id.number"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Waiter:</strong>
+                                <span t-field="o.waiter_id.name"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Date:</strong>
+                                <span t-field="o.date_order"/>
+                            </div>
+                            <div class="col-6" t-if="o.partner_id">
+                                <strong>Customer:</strong>
+                                <span t-field="o.partner_id.name"/>
+                            </div>
+                        </div>
+
+                        <table class="table table-sm o_cafe_receipt_table">
+                            <thead>
+                                <tr>
+                                    <th>Dish</th>
+                                    <th class="text-end">Qty</th>
+                                    <th class="text-end">Price</th>
+                                    <th class="text-end">Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.order_line_ids" t-as="line">
+                                    <td><span t-field="line.dish_id.name"/></td>
+                                    <td class="text-end"><span t-field="line.qty"/></td>
+                                    <td class="text-end"><span t-field="line.price_unit"/></td>
+                                    <td class="text-end"><span t-field="line.price_subtotal"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="row justify-content-end">
+                            <div class="col-4 o_cafe_receipt_totals">
+                                <div class="d-flex justify-content-between">
+                                    <span>Subtotal</span>
+                                    <span t-field="o.amount_subtotal"/>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span>Tip (<span t-field="o.tip_percent"/>%)</span>
+                                    <span t-field="o.amount_tip"/>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span>VAT (<span t-field="o.vat_percent"/>%)</span>
+                                    <span t-field="o.amount_vat"/>
+                                </div>
+                                <div class="d-flex justify-content-between o_cafe_receipt_total_line">
+                                    <strong>Total</strong>
+                                    <strong t-field="o.amount_total"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>
