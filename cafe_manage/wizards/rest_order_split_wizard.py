@@ -45,20 +45,10 @@ class RestOrderSplitWizard(models.TransientModel):
 
     @api.model_create_multi
     def create(self, vals_list):
-        for vals in vals_list:
-            vals['line_ids'] = self._clean_line_commands(vals.get('line_ids'))
+        # Do NOT filter the line commands here: the web client does not send
+        # back readonly fields by default, so order_line_id would be dropped
+        # and the wizard lines would silently disappear.
         return super().create(vals_list)
-
-    def write(self, vals):
-        if 'line_ids' in vals:
-            vals = dict(vals)
-            vals['line_ids'] = self._clean_line_commands(vals.get('line_ids'))
-        return super().write(vals)
-
-    def _clean_line_commands(self, commands):
-        if not commands:
-            return commands
-        return [cmd for cmd in commands if cmd[0] != 0 or cmd[2].get('order_line_id')]
 
     def action_split(self):
         self.ensure_one()
@@ -106,15 +96,30 @@ class RestOrderSplitWizard(models.TransientModel):
             )
 
     def _split_manual(self, order):
-        if not self.line_ids:
+        lines = self.line_ids
+        if not lines:
+            # If the wizard lines were not persisted (e.g. the web client
+            # dropped the one2many defaults produced by default_get), rebuild
+            # them from the order so the split still works.
+            self.line_ids = [
+                fields.Command.create(
+                    {
+                        'order_line_id': line.id,
+                        'check_number': 1,
+                    }
+                )
+                for line in order.order_line_ids
+            ]
+            lines = self.line_ids
+        if not lines:
             raise UserError(self.env._('No lines to split.'))
-        if any(not line.order_line_id for line in self.line_ids):
+        if any(not line.order_line_id for line in lines):
             raise UserError(self.env._('Every split line must reference an order line.'))
 
-        check_numbers = sorted(set(self.line_ids.mapped('check_number')))
+        check_numbers = sorted(set(lines.mapped('check_number')))
         order_model = self.env['rest.order']
         for check_number in check_numbers:
-            wizard_lines = self.line_ids.filtered(lambda wl, cn=check_number: wl.check_number == cn)
+            wizard_lines = lines.filtered(lambda wl, cn=check_number: wl.check_number == cn)
             new_lines = [
                 (
                     0,

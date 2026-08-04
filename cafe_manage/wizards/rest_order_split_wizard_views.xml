@@ -13,7 +13,7 @@
                 </group>
                 <field name="line_ids" invisible="mode != 'manual'">
                     <list editable="bottom">
-                        <field name="order_line_id" readonly="1"/>
+                        <field name="order_line_id" readonly="1" force_save="1"/>
                         <field name="dish_id" readonly="1"/>
                         <field name="qty" readonly="1"/>
                         <field name="price_subtotal" readonly="1"/>
