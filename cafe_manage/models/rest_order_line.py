@@ -6,6 +6,7 @@ class RestOrderLine(models.Model):
     _name = 'rest.order.line'
     _description = 'Cafe Order Line'
 
+    name = fields.Char(string='Name', compute='_compute_name', store=True)
     order_id = fields.Many2one('rest.order', string='Order', required=True, ondelete='cascade')
     dish_id = fields.Many2one('rest.dish', string='Dish', required=True)
     qty = fields.Float(string='Quantity', default=1.0, required=True)
@@ -21,6 +22,11 @@ class RestOrderLine(models.Model):
         default=1,
         help='Number of the receipt this line is assigned to when the bill is split.',
     )
+
+    @api.depends('dish_id.name', 'qty')
+    def _compute_name(self):
+        for line in self:
+            line.name = f'{line.qty} x {line.dish_id.name}'
 
     @api.depends('qty', 'price_unit')
     def _compute_price_subtotal(self):

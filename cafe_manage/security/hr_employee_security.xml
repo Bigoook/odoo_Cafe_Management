@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <data noupdate="1">
+    <data>
 
         <record id="hr_employee_rule_cafe_user" model="ir.rule">
             <field name="name">Cafe Employee: user sees only own card</field>

@@ -2,6 +2,17 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 
+_ALLOWED_STATE_TRANSITIONS = {
+    'draft': {'confirmed', 'cancelled'},
+    'confirmed': {'cooking', 'cancelled'},
+    'cooking': {'ready', 'cancelled'},
+    'ready': {'served', 'cancelled'},
+    'served': {'paid', 'cancelled'},
+    'paid': set(),
+    'cancelled': set(),
+}
+
+
 class RestOrder(models.Model):
     _name = 'rest.order'
     _description = 'Cafe Order'
@@ -49,19 +60,6 @@ class RestOrder(models.Model):
 
     split_from_id = fields.Many2one('rest.order', string='Split From', readonly=True, copy=False)
 
-    # Allowed next states for each current state. Enforced in write() so that
-    # any state change - kanban drag & drop included, not just the header
-    # buttons - has to follow this order and can never skip a step.
-    _ALLOWED_STATE_TRANSITIONS = {
-        'draft': {'confirmed', 'cancelled'},
-        'confirmed': {'cooking', 'cancelled'},
-        'cooking': {'ready', 'cancelled'},
-        'ready': {'served', 'cancelled'},
-        'served': {'paid', 'cancelled'},
-        'paid': set(),
-        'cancelled': set(),
-    }
-
     @api.depends('order_line_ids.price_subtotal', 'tip_percent', 'vat_percent')
     def _compute_amounts(self):
         for order in self:
@@ -103,7 +101,7 @@ class RestOrder(models.Model):
             for order in self:
                 if order.state == new_state:
                     continue
-                allowed = self._ALLOWED_STATE_TRANSITIONS.get(order.state, set())
+                allowed = _ALLOWED_STATE_TRANSITIONS.get(order.state, set())
                 if new_state not in allowed:
                     raise UserError(
                         self.env._(

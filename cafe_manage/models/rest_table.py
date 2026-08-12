@@ -5,6 +5,7 @@ class RestTable(models.Model):
     _name = 'rest.table'
     _description = 'Cafe Table'
     _order = 'number'
+    _rec_name = 'number'
 
     number = fields.Integer(string='Table Number', required=True)
     seats = fields.Integer(default=2)

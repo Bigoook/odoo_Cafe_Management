@@ -154,9 +154,15 @@ class RestOrderSplitWizardLine(models.TransientModel):
     _name = 'rest.order.split.wizard.line'
     _description = 'Split Cafe Order Bill Line'
 
+    name = fields.Char(string='Name', compute='_compute_name', store=True)
     wizard_id = fields.Many2one('rest.order.split.wizard', string='Wizard', required=True, ondelete='cascade')
     order_line_id = fields.Many2one('rest.order.line', string='Order Line', required=True)
     dish_id = fields.Many2one(related='order_line_id.dish_id', string='Dish', readonly=True)
     qty = fields.Float(related='order_line_id.qty', string='Quantity', readonly=True)
     price_subtotal = fields.Float(related='order_line_id.price_subtotal', string='Subtotal', readonly=True)
     check_number = fields.Integer(string='Check #', default=1)
+
+    @api.depends('order_line_id.dish_id.name', 'order_line_id.qty')
+    def _compute_name(self):
+        for line in self:
+            line.name = f'{line.order_line_id.qty} x {line.order_line_id.dish_id.name}'
